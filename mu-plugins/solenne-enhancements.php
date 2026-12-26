@@ -6,8 +6,8 @@
  * Author: Taje Thomas
  */
 if (!defined('ABSPATH')) { exit; }
-define('TAJE_SITE_DESC', 'Solenne Ardeva: home-style Jamaican plates to order, cooking classes, beauty and modelling bookings, and the Big Hearts Youth charity. A concept site by Taje Thomas.');
-define('TAJE_SITE_IMG', '/wp-content/uploads/sa-photos/kitchen-hero.jpg');
+defined('TAJE_SITE_DESC') || define('TAJE_SITE_DESC', 'Solenne Ardeva: home-style Jamaican plates to order, cooking classes, beauty and modelling bookings, and the Big Hearts Youth charity. A concept site by Taje Thomas.');
+defined('TAJE_SITE_IMG') || define('TAJE_SITE_IMG', '/wp-content/uploads/sa-photos/kitchen-hero.jpg');
 
 /* ---- One-time shop clean-up: swap the placeholder product for real concept products ---- */
 add_action('init', function () {
