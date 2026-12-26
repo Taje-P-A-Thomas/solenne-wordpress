@@ -1,5 +1,7 @@
 # Solenne
 
+![CI](https://github.com/Taje-P-A-Thomas/solenne-wordpress/actions/workflows/ci.yml/badge.svg)
+
 WordPress plugin code for the Solenne site.
 
 ## Contents
