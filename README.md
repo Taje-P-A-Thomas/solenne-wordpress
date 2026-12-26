@@ -12,4 +12,6 @@ Copy the `solenne-hub` folder into `wp-content/plugins/`, then activate **Solenn
 
 ## Portfolio polish (mu-plugin)
 
-`mu-plugins/taje-solenne-polish.php` (with `taje-solenne-assets/`) replaces the leftover placeholder shop product with three concept products (Big Hearts Youth Wristband, Solenne's Kitchen Apron, Island Spice Rub Trio), renames the shop page, stops shop, donation, events and slider scripts loading on pages that do not use them, preloads the hero photo, and adds a search description plus a "Concept site" note. Copy both into `wp-content/mu-plugins/`.
+`mu-plugins/solenne-polish.php` (with `taje-solenne-assets/`) replaces the leftover placeholder shop product with three concept products (Big Hearts Youth Wristband, Solenne's Kitchen Apron, Island Spice Rub Trio), renames the shop page, stops shop, donation, events and slider scripts loading on pages that do not use them, preloads the hero photo, and adds a search description plus a "Concept site" note. Copy both into `wp-content/mu-plugins/`.
+
+`plugins/solenne-enhancements/` adds four upcoming events (cooking classes, a family fun day and a business brunch), shows J$ prices without cents and puts a "Built by Taje Thomas" credit in the footer. Install it as a normal plugin and activate it.
