@@ -27,7 +27,8 @@ WordPress · PHP 7.4+ · JavaScript (vanilla, inline) · CSS · MySQL · WooComm
 ## What's custom and what's stock
 
 - **Custom (in this repo):** `solenne-hub/solenne-hub.php`, the Solenne Hub plugin (ordering, order tracking, booking requests and their dashboard screens, shortcodes `[sa_menu_order]`, `[sa_order_status]`, `[sa_booking]` and `[sa_intro_video]`), and `mu-plugins/solenne-enhancements.php` with `solenne-assets/` (the shop clean-up and concept products, the events, J$ prices, script trimming, search description and the "Built by Taje Thomas" footer credit). Its one-time changes run once on the next page load and are logged in options.
-- **Stock (not in this repo):** WordPress itself, the site's theme, WooCommerce, The Events Calendar and the other plugins installed on the host.
+- **Custom theme (in this repo):** `themes/solenne-atelier/`, the Solenne Atelier theme the site runs (see [Theme](#theme) below).
+- **Stock (not in this repo):** WordPress itself, WooCommerce, The Events Calendar and the other plugins installed on the host.
 
 ## Folder layout
 
@@ -39,24 +40,37 @@ solenne-hub/
 mu-plugins/
   solenne-enhancements.php   site enhancements (loads on its own)
   solenne-assets/            product photos used by the enhancements
-tests/                       PHP tests (php tests/run.php)
-phpcs.xml.dist               PHPCS rules
+themes/
+  solenne-atelier/           Solenne Atelier theme 1.0.2 (its own README, tests and zip script)
+tests/                       PHP tests for the site code (php tests/run.php)
+phpcs.xml.dist               PHPCS rules (site code and theme)
 composer.json, composer.lock PHPCS and the WordPress standard
 ```
+
+## Theme
+
+The site runs its own classic theme, **Solenne Atelier** (slug `solenne-atelier`, version 1.0.2), in [`themes/solenne-atelier/`](themes/solenne-atelier/). It was made for **Solenne Ardeva, a concept personal-brand site (home kitchen, beauty bookings, events and charity)**: an editorial purple-and-gold palette with Fraunces display headings and Jost for body text, reusing the brand colours from the site's brand plugin with safe fallbacks so the theme also stands alone. It is built to carry the site's own plugin and page-builder content, so it fires every standard WordPress hook, renders page content full width and supports WooCommerce.
+
+- **What's custom:** all of it. Every template, the stylesheet and the menu script were written for this site; there is no parent theme or theme framework. Only the Google Fonts it loads come from outside.
+- **Build the upload zip:** `cd themes/solenne-atelier && npm run build:zip` (or `bash themes/solenne-atelier/scripts/build-zip.sh`) writes `themes/solenne-atelier/dist/solenne-atelier.zip` from the last commit, holding the theme files only (no checks, tests or tools).
+- **Install it:** in WordPress go to **Appearance → Themes → Add New Theme → Upload Theme**, choose the zip and click **Install Now**; on the live site choose **Replace active with uploaded**. Menus, widgets, settings and content stay as they are.
+- **More:** the theme's own [README](themes/solenne-atelier/README.md) lists its features, files and menu locations.
 
 ## Install
 
 1. Copy `solenne-hub/` into `wp-content/plugins/` and activate **Solenne Hub** under Plugins.
 2. Copy `mu-plugins/solenne-enhancements.php` and `mu-plugins/solenne-assets/` into `wp-content/mu-plugins/`. WordPress loads it automatically; its one-time changes run on the next page load.
 3. Add the shortcodes to pages: `[sa_menu_order]` on the order page, `[sa_order_status]` on a page with the slug `order-status`, and `[sa_booking]` on the booking page.
+4. Build and upload the theme as described under [Theme](#theme).
 
 ## Checks
 
 ```bash
 composer install         # PHP_CodeSniffer with the WordPress coding standard
-vendor/bin/phpcs         # WordPress-Extra rules on the custom code (see phpcs.xml.dist)
+vendor/bin/phpcs         # WordPress-Extra rules on the site code and the theme (see phpcs.xml.dist)
 vendor/bin/phpcbf        # fixes formatting automatically
-php tests/run.php        # the tests in tests/
+composer test            # the site code's tests (tests/) and the theme's (themes/solenne-atelier/tests/)
+cd themes/solenne-atelier && npm ci && npm run lint && npm run format:check   # ESLint and Prettier on the theme's JavaScript and CSS
 ```
 
-GitHub Actions runs a PHP syntax check (PHP 7.4 and 8.3), PHPCS and the tests on every push to main and every pull request (the CI badge above). The tests check that every PHP file stops at once when it is opened directly, and that every file loaded by path exists.
+GitHub Actions runs a PHP syntax check (PHP 7.4 and 8.3), a JSON check, PHPCS, the site code's and the theme's tests, ESLint and Prettier on the theme, and a build of the theme's upload zip on every push to main and every pull request (the CI badge above). The tests check that every PHP file stops at once when it is opened directly (the theme's files included), and that every file loaded by path exists. The theme's tests also check that the version in style.css matches functions.php and every file loaded or linked by path exists, and that every menu location and widget area the templates use is registered.
