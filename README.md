@@ -33,7 +33,9 @@ WordPress · PHP 7.4+ · JavaScript (vanilla, inline) · CSS · MySQL · WooComm
 
 ```
 solenne-hub/
-  solenne-hub.php            Solenne Hub plugin
+  solenne-hub.php            Solenne Hub plugin (orders, bookings, shortcodes)
+  includes/dashboard.php     its dashboard screens
+  includes/assets.php        its inline scripts and styles
 mu-plugins/
   solenne-enhancements.php   site enhancements (loads on its own)
   solenne-assets/            product photos used by the enhancements
@@ -57,4 +59,4 @@ vendor/bin/phpcbf        # fixes formatting automatically
 php tests/run.php        # the tests in tests/
 ```
 
-GitHub Actions runs a PHP syntax check (PHP 7.4 and 8.3), PHPCS and the tests on every push to main and every pull request (the CI badge above). The tests check that every PHP file stops at once when it is opened directly.
+GitHub Actions runs a PHP syntax check (PHP 7.4 and 8.3), PHPCS and the tests on every push to main and every pull request (the CI badge above). The tests check that every PHP file stops at once when it is opened directly, and that every file loaded by path exists.
