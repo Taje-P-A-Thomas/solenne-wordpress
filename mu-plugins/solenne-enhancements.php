@@ -4,6 +4,8 @@
  * Description: Concept products for the shop, a lighter page load, a search description and a concept-site label. Upcoming events, J$ prices without cents and a "Built by" credit. Built by Taje Thomas.
  * Version: 2.0.0
  * Author: Taje Thomas
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
