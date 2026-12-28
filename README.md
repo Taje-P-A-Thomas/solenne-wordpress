@@ -19,6 +19,7 @@ Built by Taje Thomas.
 - Pages load only the scripts they need, and the hero photo is preloaded
 - Shop prices shown in J$ without cents
 - Search description, social preview tags and a "Concept site" note on every page
+- PayPal sandbox test checkout (no real money): a "PayPal (test sandbox)" payment method in the shop and "Pay now with PayPal (test)" on kitchen orders
 
 ## Stack
 
@@ -28,6 +29,7 @@ WordPress · PHP 7.4+ · JavaScript (vanilla, inline) · CSS · MySQL · WooComm
 
 - **Custom (in this repo):** `solenne-hub/solenne-hub.php`, the Solenne Hub plugin (ordering, order tracking, booking requests and their dashboard screens, shortcodes `[sa_menu_order]`, `[sa_order_status]`, `[sa_booking]` and `[sa_intro_video]`), and `mu-plugins/solenne-enhancements.php` with `solenne-assets/` (the shop clean-up and concept products, the events, J$ prices, script trimming, search description and the "Built by Taje Thomas" footer credit). Its one-time changes run once on the next page load and are logged in options.
 - **Custom theme (in this repo):** `themes/solenne-atelier/`, the Solenne Atelier theme the site runs (see [Theme](#theme) below).
+- **PayPal test checkout (in this repo):** `paypal-sandbox-checkout/`, a plugin that adds PayPal sandbox test payments (no real money); see [PayPal test checkout (sandbox)](#paypal-test-checkout-sandbox).
 - **Stock (not in this repo):** WordPress itself, WooCommerce, The Events Calendar and the other plugins installed on the host.
 
 ## Folder layout
@@ -42,6 +44,7 @@ mu-plugins/
   solenne-assets/            product photos used by the enhancements
 themes/
   solenne-atelier/           Solenne Atelier theme 1.0.2 (its own README, tests and zip script)
+paypal-sandbox-checkout/     PayPal test checkout plugin (sandbox only, no real money)
 tests/                       PHP tests for the site code (php tests/run.php)
 phpcs.xml.dist               PHPCS rules (site code and theme)
 composer.json, composer.lock PHPCS and the WordPress standard
@@ -62,6 +65,28 @@ The site runs its own classic theme, **Solenne Atelier** (slug `solenne-atelier`
 2. Copy `mu-plugins/solenne-enhancements.php` and `mu-plugins/solenne-assets/` into `wp-content/mu-plugins/`. WordPress loads it automatically; its one-time changes run on the next page load.
 3. Add the shortcodes to pages: `[sa_menu_order]` on the order page, `[sa_order_status]` on a page with the slug `order-status`, and `[sa_booking]` on the booking page.
 4. Build and upload the theme as described under [Theme](#theme).
+5. Optional: install `paypal-sandbox-checkout/` for PayPal test payments, as described under [PayPal test checkout (sandbox)](#paypal-test-checkout-sandbox).
+
+## PayPal test checkout (sandbox)
+
+`paypal-sandbox-checkout/` is a small plugin that adds **PayPal sandbox test payments**: no real money moves, it only ever talks to PayPal's sandbox, and every payment box says "Test only: PayPal sandbox, no real money. Pay with a PayPal sandbox buyer account." The same plugin is used on all of Taje's WordPress concept sites; each part switches itself on only where that site's own code is present.
+
+**What visitors see on this site**
+
+- **Shop (WooCommerce):** "PayPal (test sandbox)" is offered at checkout. The order is placed as pending, and the next page shows the PayPal test buttons for the order total.
+- **Solenne's Kitchen:** the "Order placed!" card offers "Or pay now with PayPal (test)" for the order total, instead of paying on delivery. A paid order says "paid online (test)".
+
+Amounts are always worked out on the server from the site's own records (never taken from the browser). Prices in J$ are charged in US$ at a fixed demo rate, US$1 = J$155, and both amounts are shown. PayPal must report the payment as completed, in US$, for exactly that amount and reference before anything is marked paid, and each PayPal payment can be used only once. If the host can't reach PayPal, the visitor is told so and nothing is marked paid.
+
+**Taje's steps**
+
+1. **Install the plugin.** Zip the `paypal-sandbox-checkout/` folder (or use the ready-made `paypal-sandbox-checkout.zip`), then in WordPress go to **Plugins > Add New Plugin > Upload Plugin**, choose the zip, click **Install Now** and **Activate**. Until the keys are saved it does nothing visible: the site works exactly as before.
+2. **Get sandbox keys.** On developer.paypal.com open **Apps & Credentials**, switch to **Sandbox**, and open (or create) an app. Copy its **Client ID** and **Secret**.
+3. **Save them.** In WordPress go to **Settings > PayPal test checkout**, paste both and click **Save keys**. The secret is never shown again (the box just says it is saved). Click **Check connection**: "Connected" means this host can reach PayPal; "PayPal couldn't be reached from this host" means the host blocks calls out to PayPal, and the buttons would not work there.
+4. **Turn on the payment method.** Go to **WooCommerce > Settings > Payments** and switch on **PayPal (test sandbox)**.
+5. **Test it** with a sandbox buyer (personal) account from **Testing Tools > Sandbox Accounts** on developer.paypal.com. Paid test payments are listed at the bottom of **Settings > PayPal test checkout**.
+
+**Not covered by this plugin:** GiveWP donations and Event Tickets. Both are third-party plugins on the host with their own PayPal options and their own test (sandbox) mode, set up in their own settings; this plugin adds nothing to them.
 
 ## Checks
 
@@ -73,7 +98,7 @@ composer test            # the site code's tests (tests/) and the theme's (theme
 cd themes/solenne-atelier && npm ci && npm run lint && npm run format:check   # ESLint and Prettier on the theme's JavaScript and CSS
 ```
 
-GitHub Actions runs a PHP syntax check (PHP 7.4 and 8.3), a JSON check, PHPCS, the site code's and the theme's tests, ESLint and Prettier on the theme, and a build of the theme's upload zip on every push to main and every pull request (the CI badge above). The tests check that every PHP file stops at once when it is opened directly (the theme's files included), and that every file loaded by path exists. The theme's tests also check that the version in style.css matches functions.php and every file loaded or linked by path exists, and that every menu location and widget area the templates use is registered.
+GitHub Actions runs a PHP syntax check (PHP 7.4 and 8.3), a JSON check, PHPCS, the site code's and the theme's tests, ESLint and Prettier on the theme, and a build of the theme's upload zip on every push to main and every pull request (the CI badge above). The tests check that every PHP file stops at once when it is opened directly (the theme's files included), and that every file loaded by path exists. The theme's tests also check that the version in style.css matches functions.php and every file loaded or linked by path exists, and that every menu location and widget area the templates use is registered. A further test checks the PayPal test checkout's money format, its J$ to US$ demo conversion and its check of PayPal's answer (completed, US$, exact amount, same reference).
 
 ## Licence
 
