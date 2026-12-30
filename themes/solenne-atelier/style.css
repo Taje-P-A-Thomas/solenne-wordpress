@@ -4,7 +4,7 @@ Theme URI: https://solenneardeva.42web.io
 Author: Taje Thomas
 Author URI: https://solenneardeva.42web.io
 Description: A bespoke editorial theme for Solenne Ardeva - a purple-and-gold palette, Fraunces display headings and a builder-ready full-width layout. Works with WooCommerce, The Events Calendar, GiveWP, GenerateBlocks and the Gutenberg block editor.
-Version: 1.0.2
+Version: 1.0.3
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -381,7 +381,7 @@ input[type="submit"]:hover,
 .woocommerce a.button.alt:hover,
 .woocommerce button.button.alt:hover {
 	background: var(--pw-orange-d);
-	color: #fff;
+	color: var(--pw-navy); /* purple on dark gold: 4.6:1 (white was 3.4:1) */
 	transform: translateY(-1px);
 	box-shadow: var(--sa-shadow-sm);
 }

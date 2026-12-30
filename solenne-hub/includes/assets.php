@@ -48,12 +48,12 @@ JS;
 		return <<<'CSS'
 .sa-hp{position:absolute;left:-9999px}.sa-error{background:#FDECEA;color:#B3261E;border-radius:12px;padding:12px 16px}
 .sa-card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 14px 40px rgba(48,25,52,.10);border:1px solid rgba(48,25,52,.06)}
-.sa-confirm{text-align:center}.sa-tick{width:64px;height:64px;border-radius:50%;background:#F6EFE0;color:#A8862A;font-size:34px;line-height:64px;margin:0 auto 12px}.sa-ref{color:#A8862A;font-size:1.2rem}
+.sa-confirm{text-align:center}.sa-tick{width:64px;height:64px;border-radius:50%;background:#E6F4EC;color:#146C43;font-size:34px;line-height:64px;margin:0 auto 12px}.sa-ref{color:#7D6219;font-size:1.2rem}
 .sa-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 .sa-group{font-size:1.4rem;margin:8px 0 12px;color:#301934}
 .sa-item{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:12px;border:1px solid rgba(48,25,52,.08);box-shadow:0 6px 18px rgba(48,25,52,.05);transition:border-color .2s,box-shadow .2s}
 .sa-item.is-on{border-color:#D4AF37;box-shadow:0 10px 26px rgba(212,175,55,.22)}
-.sa-item-text strong{display:block;font-family:"Playfair Display",serif;font-size:1.1rem;color:#301934}.sa-item-text span{display:block;color:#6B5E6E;font-size:.9rem;margin:2px 0 4px}.sa-item-text em{font-style:normal;font-weight:600;color:#A8862A}
+.sa-item-text strong{display:block;font-family:"Playfair Display",serif;font-size:1.1rem;color:#301934}.sa-item-text span{display:block;color:#6B5E6E;font-size:.9rem;margin:2px 0 4px}.sa-item-text em{font-style:normal;font-weight:600;color:#7D6219}
 .sa-qty{display:flex;align-items:center;gap:6px;flex:none}
 .sa-qty button{width:38px!important;height:38px!important;padding:0!important;border-radius:50%!important;font-size:1.2rem!important;line-height:1!important;box-shadow:none!important;background:#F6EFE0!important;color:#301934!important}
 .sa-qty button.sa-plus{background:#D4AF37!important}
@@ -78,7 +78,7 @@ JS;
 .sa-choice input:focus-visible+span,.sa-slot input:focus-visible+span{outline:3px solid #D4AF37;outline-offset:2px}
 .sa-slots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}.sa-slot span{display:inline-block;border:1px solid rgba(48,25,52,.15);border-radius:999px;padding:.5em 1.1em;font-weight:500}
 .sa-field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}.sa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.sa-span{grid-column:1/-1}
-.sa-timeline ol{list-style:none;margin:16px 0 0;padding:0}.sa-timeline li{position:relative;padding:0 0 18px 34px;color:#A89BAA}
+.sa-timeline ol{list-style:none;margin:16px 0 0;padding:0}.sa-timeline li{position:relative;padding:0 0 18px 34px;color:#6B5E6E}
 .sa-timeline li:before{content:"";position:absolute;left:6px;top:4px;width:14px;height:14px;border-radius:50%;background:#E5DCE6}
 .sa-timeline li:after{content:"";position:absolute;left:12px;top:20px;width:2px;height:calc(100% - 18px);background:#E5DCE6}.sa-timeline li:last-child:after{display:none}
 .sa-timeline li.done,.sa-timeline li.current{color:#301934;font-weight:600}.sa-timeline li.done:before{background:#301934}.sa-timeline li.current:before{background:#D4AF37;box-shadow:0 0 0 5px rgba(212,175,55,.25)}

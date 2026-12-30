@@ -4,7 +4,7 @@
 
 A custom classic WordPress theme for **Solenne Ardeva, a concept personal-brand site (home kitchen, beauty bookings, events and charity)**: an editorial purple-and-gold palette with Fraunces display headings and Jost for body text, reusing the brand colours from the site's brand plugin with safe fallbacks so the theme also stands alone. It is built to carry the site's own plugin and page-builder content, so it fires every standard WordPress hook, renders page content full width and supports WooCommerce.
 
-**Live site:** https://solenneardeva.42web.io. This theme lives in `themes/solenne-atelier/` of the site's repo, next to the site's own plugin code (see the [site README](../../README.md)). Theme slug `solenne-atelier`, version 1.0.2.
+**Live site:** https://solenneardeva.42web.io. This theme lives in `themes/solenne-atelier/` of the site's repo, next to the site's own plugin code (see the [site README](../../README.md)). Theme slug `solenne-atelier`, version 1.0.3.
 
 Built by Taje Thomas.
 

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOLENNE_ATELIER_VERSION', '1.0.2' );
+define( 'SOLENNE_ATELIER_VERSION', '1.0.3' );
 
 if ( ! function_exists( 'solenne_atelier_setup' ) ) :
 	function solenne_atelier_setup() {
