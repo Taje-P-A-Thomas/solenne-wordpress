@@ -8,6 +8,14 @@ Custom WordPress code for **Solenne Ardeva**, a personal-brand site that brings 
 
 Built by Taje Thomas.
 
+## Screenshots
+
+From the live site, January 2027.
+
+| | |
+| --- | --- |
+| ![Home: today's menu, order from the kitchen and book Solenne](docs/screenshots/home.jpg)<br>Home: today's menu, order from the kitchen and book Solenne | ![Order from the kitchen with a running total](docs/screenshots/order.jpg)<br>Order from the kitchen with a running total |
+
 ## Features
 
 - Kitchen menu with a live order total, ordering and an order-status page (order numbers track from "received" to "delivered")
