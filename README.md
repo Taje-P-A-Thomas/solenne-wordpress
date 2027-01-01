@@ -6,7 +6,7 @@ Custom WordPress code for **Solenne Ardeva**, a personal-brand site that brings 
 
 **Live site:** https://solenneardeva.42web.io
 
-Built by Taje Thomas.
+Designed and Developed by Tajé Pierre André Thomas.
 
 ## Screenshots
 
